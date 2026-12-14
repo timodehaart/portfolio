@@ -28,6 +28,23 @@
       ]
     },
     {
+    "id": "posters",
+    "title": "Photoshop Posters",
+    "tag": "Graphic Design / Posters",
+    "software": "_Photoshop",
+    "img": "img/projects/posters/poster3.webp",
+    "preview": "img/projects/posters/poster3-preview.webp",
+    "alt": "Poster Designs",
+    "description": "For this project, I wanted to improve my skills in Adobe Photoshop while experimenting more with graphic design. I didn’t have much experience with Photoshop yet, so this was a good way to learn by doing.\n\nAcross the two posters, I explored photo-based design, minimalism, and collage. I worked with layers, masking, typography, textures, and composition, which helped me better understand both Photoshop and design basics.",
+    "deliverables": ["Poster Design", "Graphic Exploration"],
+    "tools": ["Photoshop"],
+    "year": "2026",
+    "images": [
+        { "src": "img/projects/posters/poster2.webp", "alt": "Poster Racing Heart" },
+        { "src": "img/projects/posters/poster3.webp", "alt": "Poster Crocodile" }
+    ]
+    },
+    {
     "id": "webshop",
     "title": "Webshop.",
     "tag": "Figma / Clickable Prototype",
@@ -44,23 +61,6 @@
         { "src": "img/projects/webshop/webshop2.webp", "alt": "Funko Pop Page" },
         { "src": "img/projects/webshop/webshop3.webp", "alt": "Cart" },
         { "src": "img/projects/webshop/webshop4.webp", "alt": "Account Creation" }
-    ]
-    },
-    {
-    "id": "posters",
-    "title": "Photoshop Posters",
-    "tag": "Graphic Design / Posters",
-    "software": "_Photoshop",
-    "img": "img/projects/posters/poster3.webp",
-    "preview": "img/projects/posters/poster3-preview.webp",
-    "alt": "Poster Designs",
-    "description": "For this project, I wanted to improve my skills in Adobe Photoshop while experimenting more with graphic design. I didn’t have much experience with Photoshop yet, so this was a good way to learn by doing.\n\nAcross the two posters, I explored photo-based design, minimalism, and collage. I worked with layers, masking, typography, textures, and composition, which helped me better understand both Photoshop and design basics.",
-    "deliverables": ["Poster Design", "Graphic Exploration"],
-    "tools": ["Photoshop"],
-    "year": "2026",
-    "images": [
-        { "src": "img/projects/posters/poster2.webp", "alt": "Poster Racing Heart" },
-        { "src": "img/projects/posters/poster3.webp", "alt": "Poster Crocodile" }
     ]
     },
     {
