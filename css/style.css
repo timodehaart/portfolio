@@ -28,6 +28,7 @@ body {
   min-height: 100vh;
 }
 
+.header-home { display: inline-flex; }
 header img { height: 2.2rem; width: auto; }
 
 @media (max-width: 768px) {
@@ -261,7 +262,7 @@ header.menu-open { background:transparent; backdrop-filter:none; z-index:2002; }
   position: relative;
 }
 
-.embla {
+.slider-window {
   overflow: hidden;
   height: calc(var(--card-h) * 2);
   mask-image: linear-gradient(to bottom, black 65%, rgba(0,0,0,.75) 100%);
@@ -270,7 +271,16 @@ header.menu-open { background:transparent; backdrop-filter:none; z-index:2002; }
 
 .slider-track {
   display: flex;
+  width: calc(var(--slide-count, 0) * (var(--card-w) + 8px));
   height: 100%;
+}
+
+.slider-track.is-looping {
+  animation: carousel-loop var(--carousel-duration) linear infinite;
+}
+
+@keyframes carousel-loop {
+  to { transform: translateX(calc(-100% / var(--carousel-copies))); }
 }
 
 .slide-item {

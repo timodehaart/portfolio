@@ -57,8 +57,9 @@ toggle.addEventListener('click', () => {
   header.classList.toggle('menu-open', open);
 });
 
-overlay.querySelectorAll('.nav-list a').forEach((link) => {
+document.querySelectorAll('.nav-list a, .header-home').forEach((link) => {
   link.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
 
     overlay.classList.remove('is-open');
@@ -71,8 +72,16 @@ overlay.querySelectorAll('.nav-list a').forEach((link) => {
 
     if (pageDetail.classList.contains('is-active')) {
       showMain();
+      if (link.classList.contains('header-home')) {
+        history.pushState({ view: 'main', section: 'home' }, '');
+      }
     }
-    target?.scrollIntoView({ behavior: 'smooth' });
+    if (lenis.isScrolling) lenis.reset();
+    if (target?.id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      target?.scrollIntoView({ behavior: 'smooth' });
+    }
   });
 });
 
@@ -284,7 +293,11 @@ window.addEventListener('popstate', (e) => {
   if (!e.state || e.state.view === 'main') {
     showMain();
     requestAnimationFrame(() => {
-      document.getElementById('projects').scrollIntoView({ behavior: 'instant' });
+      if (e.state?.section === 'home') {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        document.getElementById('projects').scrollIntoView({ behavior: 'instant' });
+      }
     });
   } else if (e.state.view === 'detail') {
     const project = allProjects.find((p) => p.id === e.state.projectId);
@@ -303,25 +316,24 @@ async function initProjects() {
 
   /* slider */
   const track = document.getElementById('sliderTrack');
-  // Repeat the sequence so Embla can still loop on wide screens.
-  track.innerHTML = [...slider, ...slider]
+  // Extra copies keep the track filled on wide displays as the first sequence leaves.
+  const copies = 3;
+  const carouselSpeed = 77;
+  track.style.setProperty('--carousel-copies', copies);
+  track.style.setProperty('--slide-count', slider.length * copies);
+  track.innerHTML = Array.from({ length: copies }, () => slider).flat()
     .map(({ img, alt }, index) => {
       const duplicate = index >= slider.length;
       return `<div class="slide-item"${duplicate ? ' aria-hidden="true"' : ''}><img src="${img}" alt="${duplicate ? '' : alt}" loading="lazy" decoding="async" draggable="false"></div>`;
     })
     .join('');
 
-  EmblaCarousel(
-    document.getElementById('sliderEmbla'),
-    { loop: true, dragFree: true, align: 'start', watchDrag: false },
-    [EmblaCarouselAutoScroll({
-      speed: 1.4,
-      startDelay: 0,
-      stopOnInteraction: false,
-      stopOnMouseEnter: false,
-      stopOnFocusIn: false,
-    })]
-  );
+  new ResizeObserver(([entry]) => {
+    const cycleWidth = entry.contentRect.width / copies;
+    if (cycleWidth === 0) return;
+    track.style.setProperty('--carousel-duration', `${cycleWidth / carouselSpeed}s`);
+    track.classList.add('is-looping');
+  }).observe(track);
 
   /* project grid */
   const grid = document.getElementById('projectsGrid');

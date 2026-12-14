@@ -6,8 +6,6 @@
   <title>Portfolio Timo</title>
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/vendor/lenis-1.0.42.min.js"></script>
-  <script defer src="js/vendor/embla-carousel-8.3.0.umd.js"></script>
-  <script defer src="js/vendor/embla-carousel-auto-scroll-8.3.0.umd.js"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -17,7 +15,9 @@
   <div class="vignette-bottom"    aria-hidden="true"></div>
 
   <header>
-    <img src="img/logo/letter.svg" alt="Logo" data-enter="0">
+    <a class="header-home" href="#home" aria-label="Home">
+      <img src="img/logo/letter.svg" alt="" data-enter="0">
+    </a>
     <div class="hamburger" id="menuToggle" aria-expanded="false" data-enter="100"></div>
   </header>
 
@@ -38,7 +38,7 @@
     </section>
 
     <div class="slider-viewport" data-reveal>
-      <div class="embla" id="sliderEmbla">
+      <div class="slider-window">
         <div class="slider-track" id="sliderTrack"></div>
       </div>
     </div>
