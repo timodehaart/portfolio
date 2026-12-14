@@ -5,21 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio Timo</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/embla-carousel@8.3.0/embla-carousel.umd.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/embla-carousel-auto-scroll@8.3.0/embla-carousel-auto-scroll.umd.js"></script>
+  <script defer src="js/vendor/lenis-1.0.42.min.js"></script>
+  <script defer src="js/vendor/embla-carousel-8.3.0.umd.js"></script>
+  <script defer src="js/vendor/embla-carousel-auto-scroll-8.3.0.umd.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 <body>
 
   <div class="vignette-left"    aria-hidden="true"></div>
   <div class="vignette-right"   aria-hidden="true"></div>
-  <div class="vignette-left  v2" aria-hidden="true"></div>
-  <div class="vignette-right v2" aria-hidden="true"></div>
-  <div class="vignette-left  v3" aria-hidden="true"></div>
-  <div class="vignette-right v3" aria-hidden="true"></div>
   <div class="vignette-bottom"    aria-hidden="true"></div>
-  <div class="vignette-bottom v2" aria-hidden="true"></div>
-  <div class="vignette-bottom v3" aria-hidden="true"></div>
 
   <header>
     <img src="img/logo/letter.svg" alt="Logo" data-enter="0">
@@ -46,11 +41,6 @@
       <div class="embla" id="sliderEmbla">
         <div class="slider-track" id="sliderTrack"></div>
       </div>
-      <div class="slider-statement">
-        <p class="statement-text">
-          UX/UI design and development — seeking a graduation internship, have a look at my projects.
-        </p>
-      </div>
     </div>
 
     <section class="projects-section" id="projects" data-reveal>
@@ -62,13 +52,10 @@
     </section>
 
     <section class="about-section" id="about" data-reveal>
-      <div class="about-header">
-        <span class="about-eyebrow">( About me )</span>
-        <h2 class="about-title">The person behind<br>the portfolio.</h2>
-      </div>
+      <h2 class="about-title">About me.</h2>
       <div class="about-card">
         <div class="about-photo">
-          <img src="img/profile/timo.png" alt="Timo de Haart">
+          <img src="img/profile/timo-aquarium.jpg" alt="Timo de Haart looking into an aquarium" width="2048" height="946" loading="lazy" decoding="async">
         </div>
         <div class="about-info">
           <div>
@@ -84,8 +71,7 @@
           <p class="about-info__bio">
             I'm a UX/UI designer and frontend developer with a genuine love for
             building interfaces that look and feel good. I'm currently studying
-            ICT Media &amp; Design at Fontys University in Eindhoven and I'm searching
-            for a graduation internship where I can use my expertise. Outside of UX/UI
+            ICT Media &amp; Design at Fontys University in Eindhoven. Outside of UX/UI
             design &amp; development, I'm also into Graphic Design and a little 3D modeling.
           </p>
 
@@ -206,7 +192,7 @@
       <img
         class="resume-modal__frame"
         id="resumeFrame"
-        src=""
+        decoding="async"
         alt="Resume preview"
       >
     </div>
@@ -220,6 +206,5 @@
     </div>
   </footer>
 
-  <script src="js/app.js"></script>
 </body>
 </html>

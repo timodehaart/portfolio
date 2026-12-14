@@ -1,30 +1,49 @@
 {
   "slider": [
-    { "img": "img/projects/webshop/webshop1.png",       "alt": "Webshop Home" },
-    { "img": "img/projects/posters/poster3.png",        "alt": "Crocodile Poster" },
-    { "img": "img/projects/samenaanz/samenaanz5.png", "alt": "Samen aan Z Dashboard" },
-    { "img": "img/projects/posters/poster2.png",        "alt": "Heart Racing Poster" },
-    { "img": "img/projects/sproutup/sproutup2.png",    "alt": "Sprout Up Home" },
-    { "img": "img/projects/bluelock/bluelock3.png",    "alt": "Blue Lock Cards" },
-    { "img": "img/projects/posters/poster1.png",        "alt": "Skating Poster" }
+    { "img": "img/projects/webshop/webshop1-preview.webp",       "alt": "Webshop Home" },
+    { "img": "img/projects/mushroom-trend-system/truck-management.webp", "alt": "Mushroom Trend System Truck Management mockup" },
+    { "img": "img/projects/posters/poster3-preview.webp",        "alt": "Crocodile Poster" },
+    { "img": "img/projects/mushroom-trend-system/mobile-preview.webp", "alt": "Mushroom Trend System mobile app mockup" },
+    { "img": "img/projects/samenaanz/samenaanz5-preview.webp", "alt": "Samen aan Z Dashboard" },
+    { "img": "img/projects/posters/poster2-preview.webp",        "alt": "Heart Racing Poster" },
+    { "img": "img/projects/mushroom-trend-system/insights.webp", "alt": "Mushroom Trend System Insights mockup" }
   ],
   "projects": [
+    {
+      "id": "mushroom-trend-system",
+      "title": "Mushroom Trend System",
+      "tag": "UX/UI Design / Frontend Demo",
+      "software": "_Figma / SvelteKit",
+      "img": "img/projects/mushroom-trend-system/mobile.webp",
+      "preview": "img/projects/mushroom-trend-system/mobile-preview.webp",
+      "alt": "Mushroom Trend System mobile app on a phone",
+      "description": "During my graduation internship at Yookr B.V., I designed the Mushroom Trend System (MTS) to help compost producers and mushroom growers follow a batch through production and understand why results differ. I used company visits, interviews, and existing production records to see how people work and where information gets spread across different files. I started with **Insights**, a dashboard for tracing materials and comparing batches. That made me realise how much the dashboard depends on what staff record on the floor, so I designed a **mobile app** for deliveries, material movements, and production work. I then designed **Truck Management** to cover what happens before materials arrive, from planning pickups to following trucks. My main focus was UX/UI design and working out how the three tools could fit together. I also built a working mobile frontend demo with example data.",
+      "deliverables": ["UX Research", "UX/UI Design", "Interactive Prototypes", "Mobile Frontend Demo"],
+      "tools": ["Figma", "SvelteKit", "TypeScript", "Tailwind CSS"],
+      "images": [
+        { "src": "img/projects/mushroom-trend-system/mobile.webp", "alt": "Phone mockup showing the mobile app’s production locations" },
+        { "src": "img/projects/mushroom-trend-system/insights.webp", "alt": "Laptop mockup showing batch traceability in Insights" },
+        { "src": "img/projects/mushroom-trend-system/truck-management.webp", "alt": "Laptop mockup showing geofences in Truck Management" },
+        { "src": "img/projects/mushroom-trend-system/poster.webp", "alt": "Mushroom Trend System poster titled Every Batch. A Complete Story.", "width": 566, "height": 800 }
+      ]
+    },
     {
     "id": "webshop",
     "title": "Webshop.",
     "tag": "Figma / Clickable Prototype",
     "software": "_Figma",
-    "img": "img/projects/webshop/webshop1.png",
+    "img": "img/projects/webshop/webshop1.webp",
+    "preview": "img/projects/webshop/webshop1-preview.webp",
     "alt": "Webshop",
     "description": "Making this fully clickable webshop prototype in Figma helped me understand how a real website works, not just how it looks. I connected all the pages so users can click through categories, view products, and move between screens easily.\n\nThis project also showed me how small design details like buttons, hover effects, and transitions can make a big difference. It helped me focus on creating a simple, clean, and user-friendly experience.",
     "deliverables": ["Figma Design", "Interactive / Clickable Prototype"],
     "tools": ["Figma"],
     "year": "2023",
     "images": [
-        { "src": "img/projects/webshop/webshop1.png", "alt": "Home Page" },
-        { "src": "img/projects/webshop/webshop2.png", "alt": "Funko Pop Page" },
-        { "src": "img/projects/webshop/webshop3.png", "alt": "Cart" },
-        { "src": "img/projects/webshop/webshop4.png", "alt": "Account Creation" }
+        { "src": "img/projects/webshop/webshop1.webp", "alt": "Home Page" },
+        { "src": "img/projects/webshop/webshop2.webp", "alt": "Funko Pop Page" },
+        { "src": "img/projects/webshop/webshop3.webp", "alt": "Cart" },
+        { "src": "img/projects/webshop/webshop4.webp", "alt": "Account Creation" }
     ]
     },
     {
@@ -32,16 +51,16 @@
     "title": "Photoshop Posters",
     "tag": "Graphic Design / Posters",
     "software": "_Photoshop",
-    "img": "img/projects/posters/poster3.png",
+    "img": "img/projects/posters/poster3.webp",
+    "preview": "img/projects/posters/poster3-preview.webp",
     "alt": "Poster Designs",
-    "description": "For this project, I wanted to improve my skills in Adobe Photoshop while experimenting more with graphic design. I didn’t have much experience with Photoshop yet, so this was a good way to learn by doing.\n\nBy creating three different posters, I explored different styles like photo-based design, minimalism, and collage. I worked with layers, masking, typography, textures, and composition, which helped me better understand both Photoshop and design basics.",
+    "description": "For this project, I wanted to improve my skills in Adobe Photoshop while experimenting more with graphic design. I didn’t have much experience with Photoshop yet, so this was a good way to learn by doing.\n\nAcross the two posters, I explored photo-based design, minimalism, and collage. I worked with layers, masking, typography, textures, and composition, which helped me better understand both Photoshop and design basics.",
     "deliverables": ["Poster Design", "Graphic Exploration"],
     "tools": ["Photoshop"],
     "year": "2026",
     "images": [
-        { "src": "img/projects/posters/poster1.png", "alt": "Poster Skating" },
-        { "src": "img/projects/posters/poster2.png", "alt": "Poster Racing Heart" },
-        { "src": "img/projects/posters/poster3.png", "alt": "Poster Crocodile" }
+        { "src": "img/projects/posters/poster2.webp", "alt": "Poster Racing Heart" },
+        { "src": "img/projects/posters/poster3.webp", "alt": "Poster Crocodile" }
     ]
     },
     {
@@ -49,16 +68,17 @@
     "title": "Blue Lock Cards",
     "tag": "Web Design / Development",
     "software": "_HTML/CSS/JS",
-    "img": "img/projects/bluelock/bluelock1.png",
+    "img": "img/projects/bluelock/bluelock1.webp",
+    "preview": "img/projects/bluelock/bluelock1-preview.webp",
     "alt": "Blue Lock Cards Website",
     "description": "This was an early passion project where I designed and built a website for collecting exclusive Blue Lock cards. Users can slide through different cards and explore characters in an interactive way.\n\nI went through multiple design iterations, improving the layout and interactions based on feedback from others. This helped me understand how small changes can improve the overall user experience.\n\nI built the final version using HTML, CSS, and JavaScript to test my understanding of the basics. Since this was before AI tools were common, it really pushed me to figure things out myself and strengthen my foundation in front-end development.",
     "deliverables": ["Website Design", "Frontend Development", "Interactive UI"],
     "tools": ["HTML", "CSS", "JavaScript"],
     "year": "2022",
     "images": [
-        { "src": "img/projects/bluelock/bluelock2.png", "alt": "First Design" },
-        { "src": "img/projects/bluelock/bluelock3.png", "alt": "Iteration" },
-        { "src": "img/projects/bluelock/bluelock1.png", "alt": "Final Version" }
+        { "src": "img/projects/bluelock/bluelock2.webp", "alt": "First Design" },
+        { "src": "img/projects/bluelock/bluelock3.webp", "alt": "Iteration" },
+        { "src": "img/projects/bluelock/bluelock1.webp", "alt": "Final Version" }
     ]
     },
     {
@@ -66,16 +86,17 @@
     "title": "Samen aan Z Dashboard",
     "tag": "UX / Web Development",
     "software": "_Angular",
-    "img": "img/projects/samenaanz/samenaanz2.png",
+    "img": "img/projects/samenaanz/samenaanz2.webp",
+    "preview": "img/projects/samenaanz/samenaanz2-preview.webp",
     "alt": "Samen aan Z Platform",
     "description": "During my internship, I worked on 'Samen aan Z', a data collection platform for researchers to gather insights from hospitals to improve staff well-being and reduce burnout.\n\nIn 5 weeks, I worked on researching and redesigning the platform, after those 5 weeks I spent another 12 weeks helping to build it using Angular (Module Federation) and Tailwind CSS. The project was a collaboration with Fontys Research Groups and the company Stormin, funded by the government.\n\nThrough this project, I learned a lot about working with frameworks, setting up scalable foundations, and building a system that can grow into a larger platform that not only uses surveys, but also other data sources in the future.",
     "deliverables": ["UX Research", "UI Redesign", "Frontend Development"],
     "tools": ["Angular", "Tailwind CSS", "Figma"],
     "year": "2024",
     "images": [
-        { "src": "img/projects/samenaanz/samenaanz2.png", "alt": "Dashboard" },
-        { "src": "img/projects/samenaanz/samenaanz3.png", "alt": "Survey Flow" },
-        { "src": "img/projects/samenaanz/samenaanz4.png", "alt": "Walkthrough" },
+        { "src": "img/projects/samenaanz/samenaanz2.webp", "alt": "Dashboard" },
+        { "src": "img/projects/samenaanz/samenaanz3.webp", "alt": "Survey Flow" },
+        { "src": "img/projects/samenaanz/samenaanz4.webp", "alt": "Walkthrough" },
         { "src": "img/projects/samenaanz/samenaanz1.png", "alt": "Angular Module Federation" }
     ]
     },
@@ -84,8 +105,8 @@
       "title": "Buurtschap Te Veld",
       "tag": "UX / Concept Design",
       "software": "_Concept Design",
-      "img": "img/projects/buurtschapteveld/buurtschapteveld3.png",
-      "alt": "Buurtschap Te Veld",
+      "img": "img/projects/buurtschapteveld/onder-onsje.webp",
+      "alt": "Green Onder Onsje logo on a white background",
       "description": "Buurtschap Te Veld is a concept project aimed at bringing the residents of the Te Veld neighbourhood in Eindhoven closer together. The challenge was to lower the barrier for people to connect with their neighbours and discover what's happening around them.\n\nOur solution combined two touchpoints: a large interactive display board installed in the neighbourhood itself, and a companion mobile app. On the board, passersby could browse upcoming local events in an engaging, visual way. Through the app, residents could submit their own events, interact with the community board, and sign up for activities nearby.\n\nThis project helped me understand how to really go through a design thinking process and create a seamless experience across physical and digital touchpoints. It was a great opportunity to explore how design can create real-world connections and make a positive impact on a local community.",
       "deliverables": [
         "Concept Design",
@@ -102,33 +123,8 @@
           "src": "img/projects/buurtschapteveld/buurtschapteveld.mp4",
           "alt": "Concept Overview",
           "type": "video"
-        },
-        {
-          "src": "img/projects/buurtschapteveld/buurtschapteveld2.png",
-          "alt": "Splash Screen"
-        },
-        {
-          "src": "img/projects/buurtschapteveld/buurtschapteveld3.png",
-          "alt": "Mobile App"
         }
       ]
-    },
-    {
-    "id": "sprout-up",
-    "title": "Sprout Up",
-    "tag": "App Design / Development",
-    "software": "_Flutter",
-    "img": "img/projects/sproutup/sproutup2.png",
-    "alt": "Sprout Up App",
-    "description": "Sprout Up is an app concept focused on promoting plant growth in a fun and engaging way. Users can collect trees in the app and earn in-game money, which they can use to unlock and grow more trees.\n\nThe idea behind the app is that when a user buys a tree, a real tree is planted in that country. This creates a sense of impact, where users are not only collecting digitally but also contributing to real-world environmental growth.\n\nThrough this project, I worked on designing the app in Figma and building it using Flutter. It helped me understand how to turn a concept into an interactive app while focusing on both user engagement and meaningful impact.",
-    "deliverables": ["App Concept", "UI/UX Design", "Mobile Development"],
-    "tools": ["Figma", "Flutter"],
-    "year": "2024",
-    "images": [
-        { "src": "img/projects/sproutup/sproutup1.png", "alt": "Splash Screen" },
-        { "src": "img/projects/sproutup/sproutup2.png", "alt": "Home Planting Trees" },
-        { "src": "img/projects/sproutup/sproutup3.png", "alt": "Shopping Page" }
-    ]
     }
   ]
 }

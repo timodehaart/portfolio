@@ -1,9 +1,32 @@
-/* ── Smooth scroll ── */
+/* Smooth wheel scrolling only needs frames while Lenis is moving. */
 const lenis = new Lenis({
   duration: 1.15,
   easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
 });
-(function raf(time) { lenis.raf(time); requestAnimationFrame(raf); })();
+let scrollFrame = null;
+let lastScrollFrameTime = 0;
+let scrollAnimationTime = 0;
+
+function advanceSmoothScroll(time) {
+  // Keep the animation clock paused between gestures.
+  scrollAnimationTime += Math.max(0, time - lastScrollFrameTime);
+  lastScrollFrameTime = time;
+  lenis.raf(scrollAnimationTime);
+  scrollFrame = lenis.isScrolling ? requestAnimationFrame(advanceSmoothScroll) : null;
+}
+
+window.addEventListener('wheel', () => {
+  // A native jump may have happened before Lenis receives its scroll event.
+  if (!lenis.isScrolling && Math.abs(lenis.animatedScroll - window.scrollY) > 1) {
+    lenis.reset();
+  }
+}, { capture: true, passive: true });
+
+window.addEventListener('wheel', () => {
+  if (!lenis.isScrolling || scrollFrame !== null) return;
+  lastScrollFrameTime = performance.now();
+  scrollFrame = requestAnimationFrame(advanceSmoothScroll);
+}, { passive: true });
 
 /* ── Staggered entrance ── */
 document.querySelectorAll('[data-enter]').forEach((el) => {
@@ -30,6 +53,7 @@ toggle.addEventListener('click', () => {
   const open = overlay.classList.toggle('is-open');
   toggle.classList.toggle('is-open', open);
   toggle.setAttribute('aria-expanded', open);
+  overlay.setAttribute('aria-hidden', !open);
   header.classList.toggle('menu-open', open);
 });
 
@@ -40,23 +64,15 @@ overlay.querySelectorAll('.nav-list a').forEach((link) => {
     overlay.classList.remove('is-open');
     toggle.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', false);
+    overlay.setAttribute('aria-hidden', true);
     header.classList.remove('menu-open');
 
-    const href = link.getAttribute('href');
+    const target = document.querySelector(link.getAttribute('href'));
 
-    /* If detail view is active, return to main first, then scroll */
     if (pageDetail.classList.contains('is-active')) {
-      showMain(false);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          const target = document.querySelector(href);
-          if (target) lenis.scrollTo(target, { duration: 1.4 });
-        });
-      });
-    } else {
-      const target = document.querySelector(href);
-      if (target) lenis.scrollTo(target, { duration: 1.4 });
+      showMain();
     }
+    target?.scrollIntoView({ behavior: 'smooth' });
   });
 });
 
@@ -69,7 +85,6 @@ const resumePreviewBtn = document.getElementById('resumePreviewBtn');
 const resumeCloseBtn   = document.getElementById('resumeCloseBtn');
 const resumeBackdrop   = document.getElementById('resumeBackdrop');
 
-const RESUME_PDF     = './img/resume/resume.pdf';
 const RESUME_PREVIEW = './img/resume/resume.png';
 
 function openResumeModal() {
@@ -81,9 +96,9 @@ function openResumeModal() {
 
 function closeResumeModal() {
   resumeModal.classList.remove('is-open');
-  resumeFrame.src = '';
-  lenis.start();
+  resumeFrame.removeAttribute('src');
   document.body.style.overflow = '';
+  lenis.start();
 }
 
 resumePreviewBtn?.addEventListener('click', openResumeModal);
@@ -99,6 +114,12 @@ document.addEventListener('keydown', (e) => {
 /* ── SPA pages ── */
 const pageMain   = document.getElementById('pageMain');
 const pageDetail = document.getElementById('pageDetail');
+const imgStack = pageDetail.querySelector('.detail-right');
+
+function clearDetailMedia() {
+  imgStack.querySelector('video')?.pause();
+  imgStack.replaceChildren();
+}
 
 let allProjects = [];
 
@@ -136,7 +157,7 @@ function setStripOffset(offset, others) {
 
 function buildMoreStrip(others) {
   const strip = document.getElementById('moreProjectsStrip');
-  strip.innerHTML = others.map(renderCard).join('');
+  strip.innerHTML = others.map((project) => renderCard(project, project.preview)).join('');
   strip.style.transform = 'translateX(0)';
   stripOffset  = 0;
   stripTotal   = others.length;
@@ -168,18 +189,10 @@ function buildMoreStrip(others) {
 }
 
 /* ── Show main page ── */
-function showMain(pushState = true) {
+function showMain() {
   pageDetail.classList.remove('is-active');
   pageMain.style.display = '';
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      const projectsSection = document.getElementById('projects');
-      if (projectsSection) lenis.scrollTo(projectsSection, { immediate: true });
-    });
-  });
-
-  if (pushState) history.pushState({ view: 'main' }, '');
+  clearDetailMedia();
 }
 
 /* ── Show detail page ── */
@@ -197,7 +210,14 @@ function showDetail(project, pushState = true) {
   pageDetail.querySelector('.detail-title').textContent = project.title;
 
   /* description */
-  pageDetail.querySelector('.detail-desc').textContent = project.description;
+  const description = pageDetail.querySelector('.detail-desc');
+  const descriptionParts = project.description.split(/\*\*([^*]+)\*\*/);
+  description.replaceChildren(...descriptionParts.map((part, index) => {
+    if (index % 2 === 0) return part;
+    const emphasis = document.createElement('strong');
+    emphasis.textContent = part;
+    return emphasis;
+  }));
 
   /* stripe meta rows */
   const meta = document.getElementById('detailMeta');
@@ -212,10 +232,9 @@ function showDetail(project, pushState = true) {
   `).join('');
 
   /* right image/video stack */
-  const imgStack = pageDetail.querySelector('.detail-right');
-  imgStack.querySelectorAll('.detail-img').forEach((n) => n.remove());
+  clearDetailMedia();
 
-  project.images.forEach(({ src, alt, type }) => {
+  project.images.forEach(({ src, alt, type, width, height }, index) => {
     const div = document.createElement('div');
     div.className = 'detail-img';
 
@@ -226,7 +245,11 @@ function showDetail(project, pushState = true) {
           <source src="${src}" type="video/mp4">
         </video>`;
     } else {
-      div.innerHTML = `<img src="${src}" alt="${alt}" loading="lazy">`;
+      if (width > 0 && height > 0) {
+        div.style.aspectRatio = `${width} / ${height}`;
+      }
+      const loading = index === 0 ? 'eager' : 'lazy';
+      div.innerHTML = `<img src="${src}" alt="${alt}" loading="${loading}" decoding="async">`;
     }
 
     imgStack.appendChild(div);
@@ -238,7 +261,7 @@ function showDetail(project, pushState = true) {
 
   pageMain.style.display = 'none';
   pageDetail.classList.add('is-active');
-  lenis.scrollTo(0, { immediate: true });
+  lenis.scrollTo(0, { immediate: true, force: true });
 
   if (pushState) {
     if (alreadyInDetail) {
@@ -259,7 +282,10 @@ function showDetail(project, pushState = true) {
 /* ── Browser back / forward ── */
 window.addEventListener('popstate', (e) => {
   if (!e.state || e.state.view === 'main') {
-    showMain(false);
+    showMain();
+    requestAnimationFrame(() => {
+      document.getElementById('projects').scrollIntoView({ behavior: 'instant' });
+    });
   } else if (e.state.view === 'detail') {
     const project = allProjects.find((p) => p.id === e.state.projectId);
     if (project) showDetail(project, false);
@@ -277,19 +303,29 @@ async function initProjects() {
 
   /* slider */
   const track = document.getElementById('sliderTrack');
-  track.innerHTML = slider
-    .map(({ img, alt }) => `<div class="slide-item"><img src="${img}" alt="${alt}" draggable="false"></div>`)
+  // Repeat the sequence so Embla can still loop on wide screens.
+  track.innerHTML = [...slider, ...slider]
+    .map(({ img, alt }, index) => {
+      const duplicate = index >= slider.length;
+      return `<div class="slide-item"${duplicate ? ' aria-hidden="true"' : ''}><img src="${img}" alt="${duplicate ? '' : alt}" loading="lazy" decoding="async" draggable="false"></div>`;
+    })
     .join('');
 
-  const embla = EmblaCarousel(
+  EmblaCarousel(
     document.getElementById('sliderEmbla'),
     { loop: true, dragFree: true, align: 'start', watchDrag: false },
-    [EmblaCarouselAutoScroll({ speed: 1.4, stopOnInteraction: false, stopOnMouseEnter: false })]
+    [EmblaCarouselAutoScroll({
+      speed: 1.4,
+      startDelay: 0,
+      stopOnInteraction: false,
+      stopOnMouseEnter: false,
+      stopOnFocusIn: false,
+    })]
   );
 
   /* project grid */
   const grid = document.getElementById('projectsGrid');
-  grid.innerHTML = projects.map(renderCard).join('');
+  grid.innerHTML = projects.map((project) => renderCard(project)).join('');
 
   grid.addEventListener('click', (e) => {
     const card = e.target.closest('[data-project-id]');
@@ -299,11 +335,11 @@ async function initProjects() {
   });
 }
 
-function renderCard({ id, title, tag, software, img, alt }) {
+function renderCard({ id, title, tag, software, img, alt }, image = img) {
   return `
     <div class="project-item">
       <article class="project-card" data-project-id="${id}">
-        <img class="project-card__img" src="${img}" alt="${alt}" draggable="false">
+        <img class="project-card__img" src="${image}" alt="${alt}" loading="lazy" decoding="async" draggable="false">
         <div class="project-card__title">
           <span class="project-card__tag">${tag}</span>
           <h3 class="project-card__name-hover">${title}</h3>
